@@ -1,0 +1,618 @@
+:root {
+--bg-main: #f4f7f5;
+--bg-alt: #e9f5ec;
+--surface: #ffffff;
+--text-main: #1f2933;
+--text-muted: #52606d;
+--green-dark: #1b4332;
+--green-mid: #2d6a4f;
+--green-light: #40916c;
+--green-accent: #52b788;
+--border-soft: #d8f3dc;
+--red-dark: #9b2226;
+--red-main: #c1121f;
+--red-bg: #fff5f5;
+--shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.07);
+--shadow-md: 0 8px 20px rgba(0, 0, 0, 0.12);
+--radius-sm: 6px;
+--radius-md: 10px;
+--radius-lg: 12px;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+scroll-behavior: smooth;
+}
+
+body {
+background-color: var(--bg-main);
+color: var(--text-main);
+line-height: 1.6;
+}
+
+/* ÝOKARKY MENÝU (Top Navbar) */
+.top-navbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 16px;
+padding: 13px 3%;
+background-color: var(--green-dark);
+color: #ffffff;
+position: sticky;
+top: 0;
+z-index: 1000;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.logo {
+font-size: 1.25rem;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.nav-right-wrap {
+display: flex;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+justify-content: flex-end;
+}
+
+.top-nav {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+
+.top-nav a {
+color: #ffffff;
+text-decoration: none;
+font-size: 0.88rem;
+font-weight: 500;
+padding: 6px 10px;
+border-radius: var(--radius-sm);
+transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.top-nav a:hover {
+background-color: var(--green-mid);
+}
+
+.top-nav a.active-link {
+background-color: var(--green-accent);
+color: #0b2518;
+font-weight: 600;
+}
+
+.lang-switcher {
+display: flex;
+gap: 4px;
+background-color: rgba(255, 255, 255, 0.12);
+padding: 3px;
+border-radius: var(--radius-sm);
+}
+
+.lang-btn {
+background-color: transparent;
+color: #ffffff;
+border: none;
+padding: 5px 9px;
+border-radius: 4px;
+font-size: 0.82rem;
+font-weight: 700;
+cursor: pointer;
+transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn:hover {
+background-color: var(--green-mid);
+}
+
+.lang-btn.active-lang {
+background-color: var(--green-accent);
+color: #0b2518;
+}
+
+/* ESASY GURLUŞ */
+.layout {
+display: flex;
+align-items: flex-start;
+}
+
+.main-content {
+flex: 1;
+min-width: 0;
+}
+
+/* GIRIŞ BÖLEGI (HERO) */
+.hero {
+background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+color: #ffffff;
+padding: 52px 5%;
+}
+
+.hero h1 {
+font-size: 2.15rem;
+margin-bottom: 12px;
+line-height: 1.25;
+}
+
+.hero p {
+font-size: 1.03rem;
+max-width: 820px;
+color: #edf7f0;
+}
+
+/* BÖLÜMLER */
+.section-box {
+padding: 44px 5%;
+scroll-margin-top: 66px;
+}
+
+.alt-bg {
+background-color: var(--bg-alt);
+}
+
+.section-box h2 {
+font-size: 1.7rem;
+color: var(--green-dark);
+margin-bottom: 16px;
+padding-left: 12px;
+border-left: 5px solid var(--green-mid);
+}
+
+.section-note {
+background-color: var(--surface);
+border-left: 4px solid var(--green-light);
+padding: 14px 18px;
+border-radius: var(--radius-sm);
+margin-bottom: 24px;
+color: #334e68;
+font-size: 0.96rem;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* GYZYL KITAP BÖLÜMLERI */
+.red-book-section {
+background-color: var(--red-bg);
+}
+
+.red-book-section h2 {
+color: var(--red-dark);
+border-left-color: var(--red-main);
+}
+
+.red-book-section .section-note {
+border-left-color: var(--red-main);
+}
+
+/* KARTOÇKALAR (CARDS) */
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 20px;
+}
+
+.card {
+background-color: var(--surface);
+border-radius: var(--radius-md);
+overflow: hidden;
+box-shadow: var(--shadow-sm);
+border: 1px solid #e2e8f0;
+cursor: pointer;
+transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card:hover {
+transform: translateY(-4px);
+box-shadow: var(--shadow-md);
+border-color: #b7e4c7;
+}
+
+.card.highlight-card {
+outline: 3px solid var(--green-accent);
+box-shadow: var(--shadow-md);
+}
+
+.red-card {
+border-top: 4px solid var(--red-main);
+}
+
+.red-card:hover {
+border-color: #f5c2c7;
+border-top-color: var(--red-main);
+}
+
+.red-card.highlight-card {
+outline: 3px solid var(--red-main);
+}
+
+.card img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background-color: #dce5df;
+}
+
+.card-body {
+padding: 16px 18px;
+}
+
+.card-body h3 {
+font-size: 1.12rem;
+color: var(--green-dark);
+margin-bottom: 8px;
+}
+
+.red-card .card-body h3 {
+color: var(--red-dark);
+}
+
+.card-body p {
+font-size: 0.94rem;
+color: #3e4c59;
+}
+
+.card-pdf-link {
+display: inline-block;
+margin-top: 10px;
+color: var(--red-dark);
+font-weight: 600;
+text-decoration: none;
+}
+
+.card-pdf-link:hover {
+text-decoration: underline;
+}
+
+/* SAG TARAPDAKY AÝRATYN ŞAHALY SAÝDBAR */
+.right-nav {
+width: 330px;
+flex-shrink: 0;
+background-color: var(--surface);
+border-left: 2px solid #b7e4c7;
+padding: 18px 15px;
+position: sticky;
+top: 58px;
+height: calc(100vh - 58px);
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.right-nav::-webkit-scrollbar {
+width: 6px;
+}
+
+.right-nav::-webkit-scrollbar-thumb {
+background-color: #cbd5e1;
+border-radius: 999px;
+}
+
+.sidebar-header h3 {
+font-size: 1.12rem;
+color: var(--green-dark);
+padding-bottom: 6px;
+border-bottom: 2px solid #74c69d;
+}
+
+.sidebar-subtitle {
+font-size: 0.83rem;
+color: var(--text-muted);
+margin-top: 4px;
+}
+
+.branch-search {
+width: 100%;
+padding: 8px 11px;
+border: 1px solid #cbd5e1;
+border-radius: var(--radius-sm);
+font-size: 0.88rem;
+color: var(--text-main);
+background-color: #f8fafc;
+outline: none;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.branch-search:focus {
+border-color: var(--green-light);
+background-color: #ffffff;
+box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.15);
+}
+
+.branch-group {
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+
+.branch-group-title {
+font-size: 0.78rem;
+font-weight: 700;
+letter-spacing: 0.02em;
+color: var(--green-mid);
+padding-top: 6px;
+}
+
+.branch-group-title.red-title {
+color: var(--red-dark);
+}
+
+.branch-list {
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+
+.branch-btn {
+text-align: left;
+border: 1px solid #d9e2ec;
+background-color: #f8fafc;
+color: var(--text-main);
+padding: 8px 11px;
+border-radius: 7px;
+font-size: 0.87rem;
+font-weight: 500;
+cursor: pointer;
+transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.branch-btn:hover {
+background-color: var(--bg-alt);
+border-color: var(--green-light);
+}
+
+.branch-btn.active {
+background-color: var(--green-dark);
+color: #ffffff;
+border-color: var(--green-dark);
+font-weight: 600;
+}
+
+.branch-btn.red-branch {
+border-left: 3px solid var(--red-main);
+}
+
+.branch-btn.red-branch:hover {
+background-color: var(--red-bg);
+border-color: var(--red-main);
+}
+
+.branch-btn.red-branch.active {
+background-color: var(--red-dark);
+color: #ffffff;
+border-color: var(--red-dark);
+}
+
+.branch-empty {
+font-size: 0.86rem;
+color: var(--text-muted);
+background-color: #f8fafc;
+border: 1px dashed #cbd5e1;
+border-radius: var(--radius-sm);
+padding: 12px;
+text-align: center;
+}
+
+/* SAÝLANAN ŞAHANYŇ AÝRATYN MAGLUMAT KARTASY */
+.branch-detail-box {
+background-color: var(--bg-main);
+border: 1px solid #b7e4c7;
+border-left: 4px solid var(--green-mid);
+border-radius: var(--radius-md);
+padding: 13px 14px;
+display: flex;
+flex-direction: column;
+gap: 7px;
+}
+
+.branch-detail-box.red-detail {
+background-color: var(--red-bg);
+border-color: #f5c2c7;
+border-left-color: var(--red-main);
+}
+
+.branch-detail-badge {
+font-size: 0.74rem;
+font-weight: 700;
+color: var(--green-mid);
+}
+
+.branch-detail-box.red-detail .branch-detail-badge {
+color: var(--red-dark);
+}
+
+.branch-detail-box h4 {
+font-size: 1rem;
+color: #102a43;
+line-height: 1.35;
+}
+
+.branch-detail-meta {
+font-size: 0.82rem;
+color: #486581;
+font-weight: 600;
+}
+
+.branch-detail-desc {
+font-size: 0.88rem;
+color: #243b53;
+}
+
+.branch-detail-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-top: 4px;
+}
+
+.branch-action-btn {
+border: none;
+background-color: var(--green-mid);
+color: #ffffff;
+padding: 6px 11px;
+border-radius: var(--radius-sm);
+font-size: 0.82rem;
+font-weight: 600;
+cursor: pointer;
+text-decoration: none;
+transition: background-color 0.2s ease;
+}
+
+.branch-action-btn:hover {
+background-color: var(--green-dark);
+}
+
+.branch-action-btn.red-btn {
+background-color: var(--red-main);
+}
+
+.branch-action-btn.red-btn:hover {
+background-color: var(--red-dark);
+}
+
+/* "ÝOKARY" DÜWMESI */
+.scroll-top-btn {
+position: fixed;
+bottom: 24px;
+right: 24px;
+background-color: var(--green-dark);
+color: #ffffff;
+border: none;
+padding: 10px 16px;
+border-radius: 999px;
+font-size: 0.9rem;
+font-weight: 600;
+cursor: pointer;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+opacity: 0;
+visibility: hidden;
+transform: translateY(10px);
+transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.2s ease;
+z-index: 900;
+}
+
+.scroll-top-btn.show {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+background-color: var(--green-mid);
+}
+
+/* MODAL PENJIRE */
+.info-modal {
+position: fixed;
+inset: 0;
+background-color: rgba(15, 23, 42, 0.72);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+opacity: 0;
+visibility: hidden;
+transition: opacity 0.22s ease, visibility 0.22s ease;
+z-index: 2000;
+}
+
+.info-modal.open {
+opacity: 1;
+visibility: visible;
+}
+
+.modal-content {
+position: relative;
+background-color: var(--surface);
+max-width: 580px;
+width: 100%;
+border-radius: var(--radius-lg);
+overflow: hidden;
+box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.modal-content img {
+width: 100%;
+max-height: 290px;
+object-fit: cover;
+display: block;
+background-color: #dce5df;
+}
+
+.modal-content h3 {
+font-size: 1.3rem;
+color: var(--green-dark);
+padding: 18px 22px 8px;
+}
+
+.modal-content p {
+font-size: 0.98rem;
+color: #334e68;
+padding: 0 22px 18px;
+}
+
+.modal-pdf-wrap {
+padding: 0 22px 22px;
+}
+
+.modal-close {
+position: absolute;
+top: 12px;
+right: 14px;
+width: 34px;
+height: 34px;
+border-radius: 50%;
+background-color: rgba(15, 23, 42, 0.75);
+color: #ffffff;
+font-size: 1.4rem;
+line-height: 32px;
+text-align: center;
+cursor: pointer;
+user-select: none;
+transition: background-color 0.2s ease;
+}
+
+.modal-close:hover {
+background-color: var(--red-main);
+}
+
+/* FOOTER */
+footer {
+background-color: var(--green-dark);
+color: #ffffff;
+text-align: center;
+padding: 18px 5%;
+font-size: 0.92rem;
+}
+
+/* KIÇI EKRANLAR ÜÇIN UÝGUNLAŞDYRMA */
+@media (max-width: 960px) {
+.layout {
+flex-direction: column;
+}
+
+.right-nav {
+width: 100%;
+height: auto;
+max-height: 520px;
+position: static;
+border-left: none;
+border-top: 2px solid #b7e4c7;
+}
+
+.hero h1 {
+font-size: 1.75rem;
+}
+}
+#branchGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
